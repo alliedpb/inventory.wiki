@@ -1,4 +1,12 @@
 
+## Inventory web app main functions:
+* Current Product Inventory
+* Purchase (Incoming)
+* Order (Outgoing)
+* End of day update
+* Generate Reports
+
+
 ## Packages
 * com.apb.inventory
 * com.apb.inventory.controller
