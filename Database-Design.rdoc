@@ -1,0 +1,87 @@
+= Inventory Database Structure (Based on My SQL)
+
+
+CREATE DATABASE inventorydb;
+
+
+USE inventorydb;
+
+
+
+CREATE TABLE category_tbl (id                INT PRIMARY KEY AUTO_INCREMENT, 
+                           category_name     VARCHAR(30) NOT NULL,                        
+                           created_datetime  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                          );
+	
+CREATE TABLE supplier_tbl (id                INT PRIMARY KEY AUTO_INCREMENT, 
+                           supplier_number   VARCHAR(10) NOT NULL, 
+                           supplier_name     VARCHAR(30) NOT NULL,
+                           supplier_address  VARCHAR(50),
+                           supplier_contact  VARCHAR(30),
+                           created_datetime  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                          );
+
+CREATE TABLE product_tbl  (id                INT PRIMARY KEY AUTO_INCREMENT, 
+                           product_number    VARCHAR(10) NOT NULL, 
+                           product_name      VARCHAR(30),                        
+                           category_id       INT NOT NULL,
+                           min_inv           INT DEFAULT 0,
+                           max_inv           INT DEFAULT 0,
+                           start_inv         INT NOT NULL DEFAULT 0, 
+                           received_inv      INT NOT NULL DEFAULT 0,
+                           sold_inv          INT NOT NULL DEFAULT 0,
+                           onhand_inv        INT NOT NULL DEFAULT 0,
+                           status            TINYINT(1) NOT NULL DEFAULT 1,
+                           created_datetime  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                           FOREIGN KEY (category_id) REFERENCES category_tbl(id) 
+                          );
+                      
+CREATE TABLE purchase_tbl (id                INT PRIMARY KEY AUTO_INCREMENT, 
+                           purchase_number   VARCHAR(10),
+                           purchase_date     DATE NOT NULL DEFAULT (CURDATE()),
+                           product_id        INT NOT NULL,
+                           supplier_id       INT NOT NULL,                        
+                           purchase_qty      INT NOT NULL DEFAULT 0,
+                           created_datetime  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                           FOREIGN KEY (product_id) REFERENCES product_tbl(id),
+                           FOREIGN KEY (supplier_id) REFERENCES supplier_tbl(id)
+                          );                         
+                       
+CREATE TABLE order_tbl    (id                INT PRIMARY KEY AUTO_INCREMENT, 
+                           order_number      VARCHAR(10),
+                           ordate_date       DATE NOT NULL DEFAULT (CURDATE()),
+                           customer_name     VARCHAR(30) NOT NULL,
+                           product_id        INT NOT NULL,                
+                           order_qty         INT NOT NULL DEFAULT 0,
+                           created_datetime  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                           FOREIGN KEY (product_id) REFERENCES product_tbl(id)
+                          );	
+
+
+CREATE TABLE product_hist_tbl (id                INT PRIMARY KEY AUTO_INCREMENT, 
+                               date_inv          DATE NOT NULL,
+                               product_id        INT NOT NULL,       
+                               start_inv         INT NOT NULL DEFAULT 0, 
+                               received_inv      INT NOT NULL DEFAULT 0,
+                               sold_inv          INT NOT NULL DEFAULT 0,
+                               onhand_inv        INT NOT NULL DEFAULT 0,                           
+                               created_datetime  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                               FOREIGN KEY (product_id) REFERENCES product_tbl(id)
+                              );
+
+INSERT INTO category_tbl (category_name) VALUES ('Lubricants');
+INSERT INTO category_tbl (category_name) VALUES ('Electricals');
+INSERT INTO category_tbl (category_name) VALUES ('Batteries');
+INSERT INTO category_tbl (category_name) VALUES ('Tires');
+INSERT INTO category_tbl (category_name) VALUES ('Accessories');
+INSERT INTO category_tbl (category_name) VALUES ('Belts');
+INSERT INTO category_tbl (category_name) VALUES ('Bolts and nuts');
+INSERT INTO category_tbl (category_name) VALUES ('Engine');
+
+INSERT INTO product_tbl (product_number, product_name, category_id, min_inv, max_inv, start_inv, received_inv, sold_inv, onhand_inv) VALUES ('PN01','Product Name 1', 1, 100, 1000, 100, 0, 0, 100);
+INSERT INTO product_tbl (product_number, product_name, category_id, min_inv, max_inv, start_inv, received_inv, sold_inv, onhand_inv) VALUES ('PN02','Product Name 2', 2, 100, 1000, 200, 0, 0, 200);
+INSERT INTO product_tbl (product_number, product_name, category_id, min_inv, max_inv, start_inv, received_inv, sold_inv, onhand_inv) VALUES ('PN03','Product Name 3', 3, 100, 1000, 300, 0, 0, 300);
+INSERT INTO product_tbl (product_number, product_name, category_id, min_inv, max_inv, start_inv, received_inv, sold_inv, onhand_inv) VALUES ('PN04','Product Name 4', 4, 100, 1000, 400, 0, 0, 400);
+INSERT INTO product_tbl (product_number, product_name, category_id, min_inv, max_inv, start_inv, received_inv, sold_inv, onhand_inv) VALUES ('PN05','Product Name 5', 5, 100, 1000, 500, 0, 0, 500);
+
+
