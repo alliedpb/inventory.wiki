@@ -14,7 +14,7 @@
    Product->onhand_inv = (Product->start_inv + Product->received_inv) –  Product->sold_inv
 
 
-•	For End of Day:   
+* For End of Day:   
 
 Copy Product inventory information into Product History table
 
