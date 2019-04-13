@@ -1,0 +1,2 @@
+
+[[Database Design|https://github.com/alliedpb/inventory/wiki/Database-Design]]
