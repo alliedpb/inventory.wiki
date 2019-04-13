@@ -1,3 +1,0 @@
-Inventory Monitoring Web System
-
-
