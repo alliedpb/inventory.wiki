@@ -1,3 +1,4 @@
 
-[[Code Design|https://github.com/alliedpb/inventory/wiki/Code-Design]]
-[[Database Design|https://github.com/alliedpb/inventory/wiki/Database-Design]]
+* [[Code Design|https://github.com/alliedpb/inventory/wiki/Code-Design]]
+* [[Database Design|https://github.com/alliedpb/inventory/wiki/Database-Design]]
+* [[Business Logic|https://github.com/alliedpb/inventory/wiki/Business-Logic]]
