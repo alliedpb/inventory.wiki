@@ -1,5 +1,5 @@
 
-Logic:
+**Logic:**
 
 •	For every purchase record inserted, perform inventory update:
 
