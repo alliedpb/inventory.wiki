@@ -31,7 +31,6 @@ CREATE TABLE product_tbl  (id                INT PRIMARY KEY AUTO_INCREMENT,
                            received_inv      INT NOT NULL DEFAULT 0,
                            sold_inv          INT NOT NULL DEFAULT 0,
                            onhand_inv        INT NOT NULL DEFAULT 0,
-                           status            TINYINT(1) NOT NULL DEFAULT 1,
                            created_datetime  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                            FOREIGN KEY (category_id) REFERENCES category_tbl(id) 
                           );
@@ -49,7 +48,7 @@ CREATE TABLE purchase_tbl (id                INT PRIMARY KEY AUTO_INCREMENT,
                        
 CREATE TABLE order_tbl    (id                INT PRIMARY KEY AUTO_INCREMENT, 
                            order_number      VARCHAR(10),
-                           ordate_date       DATE NOT NULL DEFAULT (CURDATE()),
+                           order_date        DATE NOT NULL DEFAULT (CURDATE()),
                            customer_name     VARCHAR(30) NOT NULL,
                            product_id        INT NOT NULL,                
                            order_qty         INT NOT NULL DEFAULT 0,
