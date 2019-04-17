@@ -68,6 +68,29 @@ CREATE TABLE product_hist_tbl (id                INT PRIMARY KEY AUTO_INCREMENT,
                                FOREIGN KEY (product_id) REFERENCES product_tbl(id)
                               );
 
+CREATE TABLE user_tbl ( id INT PRIMARY KEY AUTO_INCREMENT, 
+                        first_name VARCHAR(20),
+                        last_name VARCHAR(20),
+                        user_name VARCHAR(30),
+                        password VARCHAR(60),
+                        UNIQUE KEY (user_name),
+                        created_datetime DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+		      ) 
+
+CREATE TABLE role_tbl ( id INT PRIMARY KEY AUTO_INCREMENT, 
+                        role_desc VARCHAR(20),
+			created_datetime DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                      )
+
+CREATE TABLE user_role (
+                         user_id INT,
+		         role_id INT,
+                         FOREIGN KEY (user_id) REFERENCES user_tbl(id),
+                         FOREIGN KEY (role_id) REFERENCES role_tbl(id),
+                         created_datetime DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                       )
+
+
 INSERT INTO category_tbl (category_name) VALUES ('Lubricants');
 INSERT INTO category_tbl (category_name) VALUES ('Electricals');
 INSERT INTO category_tbl (category_name) VALUES ('Batteries');
