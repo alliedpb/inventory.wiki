@@ -56,7 +56,6 @@ CREATE TABLE order_tbl    (id                INT PRIMARY KEY AUTO_INCREMENT,
                            FOREIGN KEY (product_id) REFERENCES product_tbl(id)
                           );	
 
-
 CREATE TABLE product_hist_tbl (id                INT PRIMARY KEY AUTO_INCREMENT, 
                                date_inv          DATE NOT NULL,
                                product_id        INT NOT NULL,       
@@ -75,21 +74,19 @@ CREATE TABLE user_tbl ( id INT PRIMARY KEY AUTO_INCREMENT,
                         password VARCHAR(60),
                         UNIQUE KEY (user_name),
                         created_datetime DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-		      ) 
+		      );
 
 CREATE TABLE role_tbl ( id INT PRIMARY KEY AUTO_INCREMENT, 
                         role_desc VARCHAR(20),
-			created_datetime DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-                      )
+                        created_datetime DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                      );
 
-CREATE TABLE user_role (
-                         user_id INT,
-		         role_id INT,
+CREATE TABLE user_role ( user_id INT,
+                         role_id INT,
                          FOREIGN KEY (user_id) REFERENCES user_tbl(id),
                          FOREIGN KEY (role_id) REFERENCES role_tbl(id),
                          created_datetime DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-                       )
-
+                       );
 
 INSERT INTO category_tbl (category_name) VALUES ('Lubricants');
 INSERT INTO category_tbl (category_name) VALUES ('Electricals');
@@ -105,5 +102,4 @@ INSERT INTO product_tbl (product_number, product_name, category_id, min_inv, max
 INSERT INTO product_tbl (product_number, product_name, category_id, min_inv, max_inv, start_inv, received_inv, sold_inv, onhand_inv) VALUES ('PN03','Product Name 3', 3, 100, 1000, 300, 0, 0, 300);
 INSERT INTO product_tbl (product_number, product_name, category_id, min_inv, max_inv, start_inv, received_inv, sold_inv, onhand_inv) VALUES ('PN04','Product Name 4', 4, 100, 1000, 400, 0, 0, 400);
 INSERT INTO product_tbl (product_number, product_name, category_id, min_inv, max_inv, start_inv, received_inv, sold_inv, onhand_inv) VALUES ('PN05','Product Name 5', 5, 100, 1000, 500, 0, 0, 500);
-
 
